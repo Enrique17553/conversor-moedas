@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor de Moedas — Frankfurter API</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="converter-app">
+    <header class="app-top">
+      <span class="badge">Frankfurter API • Sem chave</span>
+      <h1>Conversor de Moedas</h1>
+      <p class="subtitle">
+        Cotações de referência oficiais via <code>api.frankfurter.dev</code> com formatação automática via <code>Intl.NumberFormat</code>.
+      </p>
+    </header>
+
+    <section class="converter-card" aria-label="Formulário de conversão de moedas">
+      <form id="converter-form" class="form-grid">
+        <div class="field">
+          <label for="amount-input">Valor</label>
+          <input
+            type="number"
+            id="amount-input"
+            step="any"
+            min="0.01"
+            value="100"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="from-currency">De (moeda base)</label>
+          <select id="from-currency" aria-label="Moeda de origem">
+            <option value="BRL">BRL — Real Brasileiro</option>
+            <option value="USD">USD — Dólar Americano</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — Libra Esterlina</option>
+            <option value="JPY">JPY — Iene Japonês</option>
+            <option value="CAD">CAD — Dólar Canadense</option>
+            <option value="AUD">AUD — Dólar Australiano</option>
+            <option value="CHF">CHF — Franco Suíço</option>
+          </select>
+        </div>
+
+        <div class="swap-wrapper">
+          <button type="button" id="swap-btn" class="btn-swap" title="Inverter moedas" aria-label="Inverter moedas">
+            ⇄
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="to-currency">Para (moeda alvo)</label>
+          <select id="to-currency" aria-label="Moeda de destino">
+            <option value="USD">USD — Dólar Americano</option>
+            <option value="BRL">BRL — Real Brasileiro</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — Libra Esterlina</option>
+            <option value="JPY">JPY — Iene Japonês</option>
+            <option value="CAD">CAD — Dólar Canadense</option>
+            <option value="AUD">AUD — Dólar Australiano</option>
+            <option value="CHF">CHF — Franco Suíço</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="convert-btn" class="btn-primary">
+            Converter agora
+          </button>
+          <button type="button" id="refresh-btn" class="btn-secondary">
+            ↻ Atualizar cotação
+          </button>
+        </div>
+      </form>
+
+      <!-- Atalhos rápidos de pares comuns -->
+      <div class="quick-pairs" aria-label="Atalhos de conversão">
+        <span class="quick-label">Atalhos:</span>
+        <button type="button" class="chip" data-from="BRL" data-to="USD">BRL → USD</button>
+        <button type="button" class="chip" data-from="BRL" data-to="EUR">BRL → EUR</button>
+        <button type="button" class="chip" data-from="USD" data-to="BRL">USD → BRL</button>
+        <button type="button" class="chip" data-from="EUR" data-to="BRL">EUR → BRL</button>
+        <button type="button" class="chip" data-from="USD" data-to="JPY">USD → JPY</button>
+      </div>
+
+      <!-- Estado de carregamento -->
+      <div id="loading-box" class="feedback hidden" aria-live="polite">
+        <span class="loader" aria-hidden="true"></span>
+        <span>Consultando cotação na Frankfurter API...</span>
+      </div>
+
+      <!-- Estado de erro -->
+      <div id="error-box" class="feedback error hidden" role="alert" aria-live="assertive">
+        <strong id="error-title">Erro na consulta</strong>
+        <p id="error-desc"></p>
+      </div>
+
+      <!-- Resultado da conversão -->
+      <div id="result-box" class="result-panel hidden" aria-live="polite">
+        <p id="source-summary" class="source-summary"></p>
+        <p id="converted-output" class="converted-output"></p>
+        <div class="meta-row">
+          <span id="unit-rate"></span>
+          <span id="rate-date"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
